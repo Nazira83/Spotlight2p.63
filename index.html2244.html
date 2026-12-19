@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 2: Module 2 (p. 63) — Town Mouse & Country Mouse: 10 Игр</title>
+<style>
+  :root {
+    --bg: #FFF7E8;
+    --primary: #E85D75;
+    --secondary: #2A9D8F;
+    --accent: #F4A261;
+    --yellow: #F7C948;
+    --purple: #7B61FF;
+    --blue: #3D8BFD;
+    --dark: #263238;
+    --card: #FFFFFF;
+    --ok: #38B000;
+    --err: #E63946;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #E85D75 0%, #845EC2 100%);
+    color: #fff;
+    padding: 18px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 4px 12px rgba(38, 50, 56, 0.14);
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.48rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  }
+  header p {
+    margin: 0;
+    font-size: 0.96rem;
+    opacity: 0.96;
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #334155;
+    color: #fff;
+    padding: 11px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--secondary);
+  }
+  .star-box {
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 1.08rem;
+    padding: 6px 15px;
+    border-radius: 999px;
+    border: 2px solid #D99B26;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+  }
+  .btn {
+    border: 2px solid rgba(38, 50, 56, 0.25);
+    background: var(--yellow);
+    color: var(--dark);
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.93rem;
+    box-shadow: 0 3px 0 rgba(38, 50, 56, 0.22);
+    transition: transform 0.1s, filter 0.15s;
+  }
+  .btn:hover {
+    filter: brightness(1.05);
+  }
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(38, 50, 56, 0.2);
+  }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-green { background: var(--secondary); color: #fff; }
+  .btn-pink { background: var(--primary); color: #fff; }
+  .btn-purple { background: var(--purple); color: #fff; }
+
+  .container {
+    max-width: 920px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+
+  /* Pure CSS Radio Tabs */
+  .nav-radio { display: none; }
+  .tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .tab-lbl {
+    background: #FFFFFF;
+    color: var(--dark);
+    border: 2px solid #94A3B8;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #94A3B8;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .tab-lbl:hover {
+    background: #F1F5F9;
+  }
+  .tab-lbl.cheat-lbl { background: #D8F3DC; border-color: #52B788; color: #1B4332; }
+  .tab-lbl.cert-lbl { background: #FFE8A3; border-color: #E09F3E; color: #5C3D00; }
+  .tab-lbl.all-lbl { background: #E9D8FD; border-color: #9F7AEA; color: #322659; }
+
+  #t-cheat:checked ~ .tabs-bar label[for="t-cheat"],
+  #t-cert:checked ~ .tabs-bar label[for="t-cert"],
+  #t-all:checked ~ .tabs-bar label[for="t-all"],
+  #t-g1:checked ~ .tabs-bar label[for="t-g1"],
+  #t-g2:checked ~ .tabs-bar label[for="t-g2"],
+  #t-g3:checked ~ .tabs-bar label[for="t-g3"],
+  #t-g4:checked ~ .tabs-bar label[for="t-g4"],
+  #t-g5:checked ~ .tabs-bar label[for="t-g5"],
+  #t-g6:checked ~ .tabs-bar label[for="t-g6"],
+  #t-g7:checked ~ .tabs-bar label[for="t-g7"],
+  #t-g8:checked ~ .tabs-bar label[for="t-g8"],
+  #t-g9:checked ~ .tabs-bar label[for="t-g9"],
+  #t-g10:checked ~ .tabs-bar label[for="t-g10"] {
+    background: var(--primary);
+    color: #fff;
+    border-color: #B83B52;
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #B83B52;
+  }
+
+  .panel { display: none; }
+  #t-cheat:checked ~ .panels #panel-cheat { display: block; }
+  #t-cert:checked ~ .panels #panel-cert { display: block; }
+  #t-g1:checked ~ .panels #panel-g1 { display: block; }
+  #t-g2:checked ~ .panels #panel-g2 { display: block; }
+  #t-g3:checked ~ .panels #panel-g3 { display: block; }
+  #t-g4:checked ~ .panels #panel-g4 { display: block; }
+  #t-g5:checked ~ .panels #panel-g5 { display: block; }
+  #t-g6:checked ~ .panels #panel-g6 { display: block; }
+  #t-g7:checked ~ .panels #panel-g7 { display: block; }
+  #t-g8:checked ~ .panels #panel-g8 { display: block; }
+  #t-g9:checked ~ .panels #panel-g9 { display: block; }
+  #t-g10:checked ~ .panels #panel-g10 { display: block; }
+  #t-all:checked ~ .panels .panel.game-panel { display: block; margin-bottom: 24px; }
+
+  .card {
+    background: var(--card);
+    border: 2px solid #CBD5E1;
+    border-top: 5px solid var(--purple);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(38, 50, 56, 0.08);
+  }
+  .game-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px dashed #CBD5E1;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .game-title {
+    margin: 0;
+    font-size: 1.28rem;
+    color: #5E43B8;
+  }
+  .badge {
+    background: #D8F3DC;
+    color: #1B4332;
+    font-weight: 800;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1.5px solid #52B788;
+    font-size: 0.86rem;
+  }
+  .task-desc {
+    font-size: 1.03rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    background: #EEF6FF;
+    padding: 11px 14px;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+    color: #1E293B;
+  }
+
+  /* Cheat sheet grid */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .word-card {
+    border: 2px solid #F4A261;
+    border-radius: 16px;
+    padding: 13px;
+    background: #FFFDF7;
+    text-align: center;
+    box-shadow: 0 3px 0 #F4A261;
+  }
+  .word-emoji { font-size: 2.3rem; display: block; margin-bottom: 4px; }
+  .word-en { font-size: 1.24rem; font-weight: 800; color: #D6455D; }
+  .word-tr { font-size: 0.9rem; color: #475569; font-weight: 600; }
+  .word-ru { font-size: 1.04rem; font-weight: 700; color: var(--dark); margin: 4px 0 8px; }
+
+  .rule-box {
+    border: 2px solid #93C5FD;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #F0F7FF;
+  }
+  .rule-box h3 { margin: 0 0 8px; color: #2563EB; }
+
+  /* Interactive items */
+  .q-row {
+    border: 2px solid #CBD5E1;
+    border-radius: 15px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #FAFBFD;
+  }
+  .q-prompt {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opt-btn {
+    border: 2px solid #94A3B8;
+    background: #fff;
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 0.99rem;
+    padding: 8px 15px;
+    border-radius: 11px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #94A3B8;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #F1F5F9;
+    border-color: var(--blue);
+  }
+  .opt-btn.correct { background: #52B788; color: #fff; border-color: #2D6A4F; box-shadow: 0 2px 0 #2D6A4F; }
+  .opt-btn.wrong { background: #E63946; color: #fff; border-color: #9B2226; box-shadow: 0 2px 0 #9B2226; }
+  .opt-btn:disabled { cursor: default; opacity: 0.95; }
+
+  .tile-bank, .answer-slot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px dashed #64748B;
+    background: #fff;
+    margin-bottom: 10px;
+  }
+  .answer-slot { border-style: solid; border-color: #E09F3E; background: #FFFBEB; }
+  .tile {
+    background: var(--blue);
+    color: #fff;
+    border: 1.5px solid #1D4ED8;
+    border-radius: 9px;
+    padding: 6px 13px;
+    font-weight: 700;
+    font-size: 1.04rem;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #1D4ED8;
+  }
+  .tile.used { opacity: 0.35; pointer-events: none; }
+  .feedback {
+    font-weight: 700;
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+
+  /* Certificate */
+  .cert-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    background: #F1F5F9;
+    border: 2px solid #94A3B8;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+  .cert-controls input, .cert-controls select {
+    padding: 8px 12px;
+    border: 2px solid #94A3B8;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--dark);
+  }
+  .cert-frame {
+    border: 8px double #845EC2;
+    background: linear-gradient(180deg, #FFFDF7 0%, #FFE8A3 100%);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(38, 50, 56, 0.12);
+    position: relative;
+  }
+  .cert-frame h2 {
+    font-size: 1.95rem;
+    color: #D6455D;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .cert-name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #5E43B8;
+    border-bottom: 2.5px solid #64748B;
+    display: inline-block;
+    padding: 4px 24px;
+    margin: 12px 0;
+  }
+  .cert-lock {
+    background: #475569;
+    color: #fff;
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  @media print {
+    header, .top-bar, .tabs-bar, .cert-controls, .no-print { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .container { max-width: 100%; margin: 0; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    #panel-cert { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🐭 Spotlight 2 • Module 2 (p. 63)</h1>
+  <p>The Town Mouse &amp; The Country Mouse — 10 интерактивных игр</p>
+</header>
+
+<div class="top-bar">
+  <div class="star-box">⭐ Звёзды: <span id="starCount">0</span> / <span id="goalDisplay">200</span></div>
+  <button class="btn btn-green" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: ВКЛ/ВЫКЛ</button>
+  <button class="btn btn-blue" onclick="speakText('Hello! Welcome to Town Mouse and Country Mouse!')">🔊 Проверка звука</button>
+  <button class="btn btn-pink" onclick="resetAll()">🔄 Сброс прогресса</button>
+</div>
+
+<div class="container">
+  <!-- Pure CSS Navigation Radios -->
+  <input class="nav-radio" type="radio" name="nav" id="t-cheat" checked>
+  <input class="nav-radio" type="radio" name="nav" id="t-g1">
+  <input class="nav-radio" type="radio" name="nav" id="t-g2">
+  <input class="nav-radio" type="radio" name="nav" id="t-g3">
+  <input class="nav-radio" type="radio" name="nav" id="t-g4">
+  <input class="nav-radio" type="radio" name="nav" id="t-g5">
+  <input class="nav-radio" type="radio" name="nav" id="t-g6">
+  <input class="nav-radio" type="radio" name="nav" id="t-g7">
+  <input class="nav-radio" type="radio" name="nav" id="t-g8">
+  <input class="nav-radio" type="radio" name="nav" id="t-g9">
+  <input class="nav-radio" type="radio" name="nav" id="t-g10">
+  <input class="nav-radio" type="radio" name="nav" id="t-all">
+  <input class="nav-radio" type="radio" name="nav" id="t-cert">
+
+  <div class="tabs-bar">
+    <label class="tab-lbl cheat-lbl" for="t-cheat">📖 Шпаргалка</label>
+    <label class="tab-lbl" for="t-g1">1. Картинка и слово</label>
+    <label class="tab-lbl" for="t-g2">2. Городская мышка</label>
+    <label class="tab-lbl" for="t-g3">3. Сельская мышка</label>
+    <label class="tab-lbl" for="t-g4">4. Угадай по звуку</label>
+    <label class="tab-lbl" for="t-g5">5. Правда / Ложь</label>
+    <label class="tab-lbl" for="t-g6">6. Собери слово</label>
+    <label class="tab-lbl" for="t-g7">7. Вставь букву</label>
+    <label class="tab-lbl" for="t-g8">8. Фразы I like...</label>
+    <label class="tab-lbl" for="t-g9">9. Найди лишнее</label>
+    <label class="tab-lbl" for="t-g10">10. Супер-викторина</label>
+    <label class="tab-lbl all-lbl" for="t-all">📋 Все 10 игр списком</label>
+    <label class="tab-lbl cert-lbl" for="t-cert">🏆 Сертификат</label>
+  </div>
+
+  <div class="panels">
+    <!-- CHEAT SHEET -->
+    <div class="panel" id="panel-cheat">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">📖 Шпаргалка на русском языке (стр. 63)</h2>
+          <span class="badge">Учим слова и сюжет сказки</span>
+        </div>
+        <p class="task-desc">Нажми на кнопку 🔊 рядом со словом, чтобы услышать правильное английское произношение!</p>
+
+        <div class="cheat-grid">
+          <div class="word-card">
+            <span class="word-emoji">🥖</span>
+            <div class="word-en">bread</div>
+            <div class="word-tr">[бред]</div>
+            <div class="word-ru">хлеб</div>
+            <button class="btn btn-blue" onclick="speakText('bread')">🔊 Слушать</button>
+          </div>
+          <div class="word-card">
+            <span class="word-emoji">🍖</span>
+            <div class="word-en">meat</div>
+            <div class="word-tr">[миːт]</div>
+            <div class="word-ru">мясо</div>
+            <button class="btn btn-blue" onclick="speakText('meat')">🔊 Слушать</button>
+          </div>
+          <div class="word-card">
+            <span class="word-emoji">🍯</span>
+            <div class="word-en">honey</div>
+            <div class="word-tr">[ˈхани]</div>
+            <div class="word-ru">мёд</div>
+            <button class="btn btn-blue" onclick="speakText('honey')">🔊 Слушать</button>
+          </div>
+          <div class="word-card">
+            <span class="word-emoji">🧀</span>
+            <div class="word-en">cheese</div>
+            <div class="word-tr">[чиːз]</div>
+            <div class="word-ru">сыр</div>
+            <button class="btn btn-blue" onclick="speakText('cheese')">🔊 Слушать</button>
+          </div>
+          <div class="word-card">
+            <span class="word-emoji">🏙️🐭</span>
+            <div class="word-en">Town Mouse</div>
+            <div class="word-tr">[таун маус]</div>
+            <div class="word-ru">Городская мышка</div>
+            <button class="btn btn-blue" onclick="speakText('Town Mouse')">🔊 Слушать</button>
+          </div>
+          <div class="word-card">
+            <span class="word-emoji">🏡🐭</span>
+            <div class="word-en">Country Mouse</div>
+            <div class="word-tr">[ˈкантри маус]</div>
+            <div class="word-ru">Сельская мышка</div>
+            <button class="btn btn-blue" onclick="speakText('Country Mouse')">🔊 Слушать</button>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <h3>📌 Разбор заданий со страницы 63 (Spotlight 2)</h3>
+          <p><strong>Задание 1: Соотнеси слова с картинками (1–4 и a–d):</strong></p>
+          <ul>
+            <li><strong>1 — b (bread)</strong>: батон хлеба</li>
+            <li><strong>2 — d (meat)</strong>: кусок мяса на косточке</li>
+            <li><strong>3 — a (honey)</strong>: баночка мёда</li>
+            <li><strong>4 — c (cheese)</strong>: кусочек сыра с дырочками</li>
+          </ul>
+          <p><strong>Что любит городская мышка (Town Mouse)?</strong><br>
+          В городе много вкусной еды: <em>«I like meat!»</em> (Я люблю мясо!).</p>
+          <p><strong>Задание 2: Что любит есть сельская мышка (Country Mouse)?</strong><br>
+          В деревне простая и вкусная еда! Сельская мышка говорит:<br>
+          <strong>«I like bread, cheese and honey. I don't like meat.»</strong><br>
+          (Я люблю хлеб, сыр и мёд. Я не люблю мясо.)</p>
+          <button class="btn btn-green" onclick="speakText('I like bread, cheese and honey. I do not like meat.')">🔊 Озвучить ответ сельской мышки</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 1 -->
+    <div class="panel game-panel" id="panel-g1">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🎮 Игра 1: Соотнеси картинку и слово (Упр. 1, стр. 63)</h2>
+          <span class="badge">+20 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Посмотри на картинку из учебника (1–4) и выбери правильное английское слово.</div>
+        <div id="g1-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 2 -->
+    <div class="panel game-panel" id="panel-g2">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🏙️ Игра 2: Угощение для Городской мышки</h2>
+          <span class="badge">+20 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Ответь на вопросы про Town Mouse (городскую мышку) из задания 1.</div>
+        <div id="g2-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 3 -->
+    <div class="panel game-panel" id="panel-g3">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🏡 Игра 3: Меню Сельской мышки (Упр. 2, стр. 63)</h2>
+          <span class="badge">+20 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Отметь, какие продукты любит Country Mouse (I like...), а какие нет (I don't like...).</div>
+        <div id="g3-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 4 -->
+    <div class="panel game-panel" id="panel-g4">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🔊 Игра 4: Угадай слово на слух</h2>
+          <span class="badge">+25 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Нажми на кнопку «Слушать», запомни слово и выбери правильный перевод с картинкой.</div>
+        <div id="g4-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 5 -->
+    <div class="panel game-panel" id="panel-g5">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">⚡ Игра 5: Правда или Ложь (True or False)</h2>
+          <span class="badge">+25 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Прочитай утверждение по сказке и реши: это правда (True) или неправда (False).</div>
+        <div id="g5-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 6 -->
+    <div class="panel game-panel" id="panel-g6">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🔤 Игра 6: Собери слово из букв</h2>
+          <span class="badge">+30 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Нажимай на цветные буквы по порядку, чтобы составить английское слово.</div>
+        <div id="g6-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 7 -->
+    <div class="panel game-panel" id="panel-g7">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">✏️ Игра 7: Вставь пропущенную букву</h2>
+          <span class="badge">+25 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Выбери правильную букву, чтобы слово стало целым.</div>
+        <div id="g7-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 8 -->
+    <div class="panel game-panel" id="panel-g8">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">💬 Игра 8: Собери фразу для мышки (I like ...)</h2>
+          <span class="badge">+30 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Составь английское предложение из слов в правильном порядке.</div>
+        <div id="g8-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 9 -->
+    <div class="panel game-panel" id="panel-g9">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🕵️ Игра 9: Найди лишнее слово</h2>
+          <span class="badge">+25 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">В каждом ряду одно слово не подходит по смыслу. Найди его!</div>
+        <div id="g9-body"></div>
+      </div>
+    </div>
+
+    <!-- GAME 10 -->
+    <div class="panel game-panel" id="panel-g10">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">👑 Игра 10: Финальная супер-викторина</h2>
+          <span class="badge">+40 ⭐ за игру</span>
+        </div>
+        <div class="task-desc">Проверь все свои знания по странице 63, чтобы заработать максимум звёзд!</div>
+        <div id="g10-body"></div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATE -->
+    <div class="panel" id="panel-cert">
+      <div class="card">
+        <div class="game-header">
+          <h2 class="game-title">🏆 Сертификат победителя</h2>
+          <span class="badge">Порог звёзд настраивается</span>
+        </div>
+
+        <div class="cert-controls no-print">
+          <label><strong>Имя ученика:</strong><br>
+            <input type="text" id="studentName" placeholder="Введи имя..." oninput="updateCert()">
+          </label>
+          <label><strong>Порог звёзд для открытия:</strong><br>
+            <select id="starGoalSelect" onchange="updateGoal()">
+              <option value="100">100 звёзд (Лёгкий)</option>
+              <option value="150">150 звёзд (Средний)</option>
+              <option value="200" selected>200 звёзд (Стандарт)</option>
+              <option value="250">250 звёзд (Чемпион)</option>
+            </select>
+          </label>
+          <button class="btn btn-purple" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+        </div>
+
+        <div id="certLockMsg" class="cert-lock">
+          🔒 Сертификат пока закрыт! Набери ещё <span id="starsLeft">200</span> ⭐ в играх, чтобы открыть награду!
+        </div>
+
+        <div class="cert-frame" id="certBox" style="opacity: 0.55;">
+          <div style="font-size: 2.8rem;">🏅🐭🧀🍯🥖</div>
+          <h2>Сертификат Знатока</h2>
+          <p style="font-size: 1.1rem; font-weight: 600;">Настоящим подтверждается, что</p>
+          <div class="cert-name" id="certNameDisplay">Юный Знаток Английского</div>
+          <p style="font-size: 1.05rem; max-width: 600px; margin: 10px auto;">
+            успешно прошёл интерактивный тренажёр по учебнику <strong>Spotlight 2 • Module 2 (p. 63)</strong>
+            по сказке <em>«The Town Mouse &amp; The Country Mouse»</em>!
+          </p>
+          <div style="font-size: 1.38rem; font-weight: 800; color: #2A9D8F; margin: 14px 0;">
+            Заработано звёзд: ⭐ <span id="certStars">0</span>
+          </div>
+          <p style="font-size: 0.92rem; color: #475569;">Отличная работа! Keep it up! 🌟</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- STATE & AUDIO ---
+let totalStars = 0;
+let starGoal = 200;
+let musicPlaying = false;
+let audioCtx = null;
+let musicTimer = null;
+
+function addStars(pts) {
+  totalStars += pts;
+  document.getElementById('starCount').textContent = totalStars;
+  updateCert();
+  playTone(587.33, 0.1);
+  setTimeout(() => playTone(880, 0.18), 100);
+}
+
+function playTone(freq, dur, type = 'triangle') {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function playWrong() {
+  playTone(220, 0.18, 'sawtooth');
+  setTimeout(() => playTone(180, 0.22, 'sawtooth'), 140);
+}
+
+const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46, 523.25, 587.33, 659.25, 523.25];
+let noteIdx = 0;
+
+function toggleMusic() {
+  musicPlaying = !musicPlaying;
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    btn.textContent = '🎵 Музыка: ИГРАЕТ';
+    btn.style.background = '#52B788';
+    btn.style.color = '#fff';
+    musicTimer = setInterval(() => {
+      playTone(melodyNotes[noteIdx % melodyNotes.length], 0.28, 'sine');
+      noteIdx++;
+    }, 380);
+  } else {
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.style.background = '#2A9D8F';
+    btn.style.color = '#fff';
+    clearInterval(musicTimer);
+  }
+}
+
+function speakText(text) {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+  } catch (e) {}
+}
+
+// --- QUIZ HELPER ---
+function renderQuiz(containerId, questions, ptsPerQ) {
+  const box = document.getElementById(containerId);
+  box.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const row = document.createElement('div');
+    row.className = 'q-row';
+    const prompt = document.createElement('div');
+    prompt.className = 'q-prompt';
+    prompt.innerHTML = `<span>${idx + 1}. ${q.text}</span>`;
+    if (q.speak) {
+      const sBtn = document.createElement('button');
+      sBtn.className = 'btn btn-blue';
+      sBtn.textContent = '🔊 Слушать';
+      sBtn.onclick = () => speakText(q.speak);
+      prompt.appendChild(sBtn);
+    }
+    row.appendChild(prompt);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'opts';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    q.options.forEach((opt, oIdx) => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt;
+      b.onclick = () => {
+        if (oIdx === q.ans) {
+          b.classList.add('correct');
+          Array.from(optsDiv.children).forEach(btn => btn.disabled = true);
+          fb.style.color = '#2D6A4F';
+          fb.textContent = `✅ Верно! +${ptsPerQ} ⭐`;
+          addStars(ptsPerQ);
+          if (q.sayAfter) speakText(q.sayAfter);
+        } else {
+          b.classList.add('wrong');
+          b.disabled = true;
+          fb.style.color = '#D62828';
+          fb.textContent = '❌ Попробуй ещё раз!';
+          playWrong();
+        }
+      };
+      optsDiv.appendChild(b);
+    });
+
+    row.appendChild(optsDiv);
+    row.appendChild(fb);
+    box.appendChild(row);
+  });
+}
+
+// --- GAME 1: Match Picture & Word ---
+renderQuiz('g1-body', [
+  { text: 'Картинка № 1: 🥖 (батон хлеба)', options: ['a honey', 'b bread', 'c cheese', 'd meat'], ans: 1, sayAfter: 'bread' },
+  { text: 'Картинка № 2: 🍖 (кусок мяса)', options: ['a honey', 'b bread', 'c cheese', 'd meat'], ans: 3, sayAfter: 'meat' },
+  { text: 'Картинка № 3: 🍯 (банка мёда)', options: ['a honey', 'b bread', 'c cheese', 'd meat'], ans: 0, sayAfter: 'honey' },
+  { text: 'Картинка № 4: 🧀 (кусочек сыра)', options: ['a honey', 'b bread', 'c cheese', 'd meat'], ans: 2, sayAfter: 'cheese' }
+], 5);
+
+// --- GAME 2: Town Mouse ---
+renderQuiz('g2-body', [
+  { text: 'Кто такой Town Mouse?', options: ['Сельская мышка', 'Городская мышка', 'Большой кот'], ans: 1, sayAfter: 'Town Mouse' },
+  { text: 'Что из продуктов на стр. 63 больше всего любит городская мышка?', options: ['meat 🍖', 'honey 🍯', 'milk 🥛'], ans: 0, sayAfter: 'I like meat' },
+  { text: 'Как сказать по-английски «Я люблю мясо»?', options: ['I like cheese', 'I like bread', 'I like meat'], ans: 2, sayAfter: 'I like meat' },
+  { text: 'Где живёт Town Mouse?', options: ['In the town (в городе)', 'In the country (в деревне)', 'In the tree (на дереве)'], ans: 0 }
+], 5);
+
+// --- GAME 3: Country Mouse ---
+renderQuiz('g3-body', [
+  { text: '🥖 Bread (хлеб) — что скажет сельская мышка?', options: ['I like bread! 👍', "I don't like bread! 👎"], ans: 0, sayAfter: 'I like bread' },
+  { text: '🧀 Cheese (сыр) — что скажет сельская мышка?', options: ['I like cheese! 👍', "I don't like cheese! 👎"], ans: 0, sayAfter: 'I like cheese' },
+  { text: '🍯 Honey (мёд) — что скажет сельская мышка?', options: ['I like honey! 👍', "I don't like honey! 👎"], ans: 0, sayAfter: 'I like honey' },
+  { text: '🍖 Meat (мясо) — что скажет сельская мышка?', options: ['I like meat! 👍', "I don't like meat! 👎"], ans: 1, sayAfter: 'I do not like meat' }
+], 5);
+
+// --- GAME 4: Listen & Guess ---
+renderQuiz('g4-body', [
+  { text: 'Послушай слово и выбери картинку:', speak: 'honey', options: ['🧀 сыр', '🍯 мёд', '🥖 хлеб'], ans: 1 },
+  { text: 'Послушай слово и выбери картинку:', speak: 'cheese', options: ['🧀 сыр', '🍖 мясо', '🍯 мёд'], ans: 0 },
+  { text: 'Послушай слово и выбери картинку:', speak: 'bread', options: ['🍖 мясо', '🍯 мёд', '🥖 хлеб'], ans: 2 },
+  { text: 'Послушай слово и выбери картинку:', speak: 'meat', options: ['🍖 мясо', '🧀 сыр', '🥖 хлеб'], ans: 0 },
+  { text: 'Послушай фразу:', speak: 'I like cheese and honey', options: ['Я люблю сыр и мёд', 'Я люблю хлеб и мясо', 'Я не люблю мёд'], ans: 0 }
+], 5);
+
+// --- GAME 5: True or False ---
+renderQuiz('g5-body', [
+  { text: '«Bread» переводится как «мёд».', options: ['True (Правда)', 'False (Ложь)'], ans: 1 },
+  { text: '«Cheese» переводится как «сыр».', options: ['True (Правда)', 'False (Ложь)'], ans: 0 },
+  { text: 'Country Mouse любит есть bread, cheese и honey.', options: ['True (Правда)', 'False (Ложь)'], ans: 0 },
+  { text: 'Town Mouse живёт в деревне.', options: ['True (Правда)', 'False (Ложь)'], ans: 1 },
+  { text: 'На картинке № 3 в учебнике нарисован мёд (honey).', options: ['True (Правда)', 'False (Ложь)'], ans: 0 }
+], 5);
+
+// --- GAME 6: Word Scramble ---
+const wordsToBuild = [
+  { word: 'BREAD', hint: '🥖 хлеб', pts: 7 },
+  { word: 'MEAT', hint: '🍖 мясо', pts: 7 },
+  { word: 'HONEY', hint: '🍯 мёд', pts: 8 },
+  { word: 'CHEESE', hint: '🧀 сыр', pts: 8 }
+];
+
+function initScramble() {
+  const box = document.getElementById('g6-body');
+  box.innerHTML = '';
+  wordsToBuild.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'q-row';
+    row.innerHTML = `<div class="q-prompt"><span>${idx + 1}. Собери слово: <strong>${item.hint}</strong></span> <button class="btn btn-blue" onclick="speakText('${item.word.toLowerCase()}')">🔊</button></div>`;
+
+    const slot = document.createElement('div');
+    slot.className = 'answer-slot';
+    const bank = document.createElement('div');
+    bank.className = 'tile-bank';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    let current = [];
+    let solved = false;
+    const letters = item.word.split('').map((ch, i) => ({ ch, i })).sort(() => Math.random() - 0.5);
+
+    function renderTiles() {
+      slot.innerHTML = '';
+      current.forEach((obj, pos) => {
+        const t = document.createElement('span');
+        t.className = 'tile';
+        t.style.background = '#7B61FF';
+        t.style.borderColor = '#5B3FD9';
+        t.textContent = obj.ch;
+        t.onclick = () => {
+          if (solved) return;
+          current.splice(pos, 1);
+          renderTiles();
+        };
+        slot.appendChild(t);
+      });
+
+      bank.innerHTML = '';
+      letters.forEach(obj => {
+        const t = document.createElement('span');
+        t.className = 'tile' + (current.includes(obj) ? ' used' : '');
+        t.textContent = obj.ch;
+        t.onclick = () => {
+          if (solved || current.includes(obj)) return;
+          current.push(obj);
+          renderTiles();
+          const formed = current.map(x => x.ch).join('');
+          if (formed.length === item.word.length) {
+            if (formed === item.word) {
+              solved = true;
+              fb.style.color = '#2D6A4F';
+              fb.textContent = `✅ Супер! ${item.word} — правильно! +${item.pts} ⭐`;
+              addStars(item.pts);
+              speakText(item.word.toLowerCase());
+            } else {
+              fb.style.color = '#D62828';
+              fb.textContent = '❌ Не тот порядок, нажми на буквы сверху, чтобы убрать.';
+              playWrong();
+            }
+          }
+        };
+        bank.appendChild(t);
+      });
+    }
+
+    renderTiles();
+    row.appendChild(slot);
+    row.appendChild(bank);
+    row.appendChild(fb);
+    box.appendChild(row);
+  });
+}
+initScramble();
+
+// --- GAME 7: Missing Letter ---
+renderQuiz('g7-body', [
+  { text: '🥖 br _ ad (хлеб)', options: ['e', 'i', 'o'], ans: 0, sayAfter: 'bread' },
+  { text: '🍖 m _ at (мясо)', options: ['a', 'e', 'u'], ans: 1, sayAfter: 'meat' },
+  { text: '🍯 h _ ney (мёд)', options: ['a', 'u', 'o'], ans: 2, sayAfter: 'honey' },
+  { text: '🧀 ch _ _ se (сыр)', options: ['ee', 'ea', 'oo'], ans: 0, sayAfter: 'cheese' },
+  { text: '🐭 m _ use (мышка)', options: ['a', 'o', 'u'], ans: 1, sayAfter: 'mouse' }
+], 5);
+
+// --- GAME 8: Sentence Builder ---
+const sentences = [
+  { words: ['I', 'like', 'bread.'], ru: 'Я люблю хлеб.', pts: 10 },
+  { words: ['I', 'like', 'cheese', 'and', 'honey.'], ru: 'Я люблю сыр и мёд.', pts: 10 },
+  { words: ['I', "don't", 'like', 'meat.'], ru: 'Я не люблю мясо.', pts: 10 }
+];
+
+function initSentences() {
+  const box = document.getElementById('g8-body');
+  box.innerHTML = '';
+  sentences.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'q-row';
+    row.innerHTML = `<div class="q-prompt"><span>${idx + 1}. Переведи: <strong>«${item.ru}»</strong></span></div>`;
+
+    const slot = document.createElement('div');
+    slot.className = 'answer-slot';
+    const bank = document.createElement('div');
+    bank.className = 'tile-bank';
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+
+    let current = [];
+    let solved = false;
+    const pool = item.words.map((w, i) => ({ w, i })).sort(() => Math.random() - 0.5);
+
+    function render() {
+      slot.innerHTML = '';
+      current.forEach((obj, pos) => {
+        const t = document.createElement('span');
+        t.className = 'tile';
+        t.style.background = '#2A9D8F';
+        t.style.borderColor = '#1E7066';
+        t.textContent = obj.w;
+        t.onclick = () => {
+          if (solved) return;
+          current.splice(pos, 1);
+          render();
+        };
+        slot.appendChild(t);
+      });
+
+      bank.innerHTML = '';
+      pool.forEach(obj => {
+        const t = document.createElement('span');
+        t.className = 'tile' + (current.includes(obj) ? ' used' : '');
+        t.textContent = obj.w;
+        t.onclick = () => {
+          if (solved || current.includes(obj)) return;
+          current.push(obj);
+          render();
+          if (current.length === item.words.length) {
+            const res = current.map(x => x.w).join(' ');
+            const target = item.words.join(' ');
+            if (res === target) {
+              solved = true;
+              fb.style.color = '#2D6A4F';
+              fb.textContent = `✅ Отлично! «${target}» +${item.pts} ⭐`;
+              addStars(item.pts);
+              speakText(target);
+            } else {
+              fb.style.color = '#D62828';
+              fb.textContent = '❌ Попробуй другой порядок слов!';
+              playWrong();
+            }
+          }
+        };
+        bank.appendChild(t);
+      });
+    }
+
+    render();
+    row.appendChild(slot);
+    row.appendChild(bank);
+    row.appendChild(fb);
+    box.appendChild(row);
+  });
+}
+initSentences();
+
+// --- GAME 9: Odd One Out ---
+renderQuiz('g9-body', [
+  { text: 'Найди лишнее слово (не еда):', options: ['bread', 'cheese', 'mouse', 'honey'], ans: 2 },
+  { text: 'Что НЕ любит Country Mouse?', options: ['bread', 'meat', 'cheese', 'honey'], ans: 1 },
+  { text: 'Какого слова НЕТ на странице 63 в упражнении 1?', options: ['honey', 'banana', 'bread', 'meat'], ans: 1 },
+  { text: 'Найди лишнее (не животное):', options: ['town', 'mouse', 'cat', 'dog'], ans: 0 },
+  { text: 'Найди слово, которое начинается на букву C:', options: ['bread', 'honey', 'cheese', 'meat'], ans: 2 }
+], 5);
+
+// --- GAME 10: Final Super Quiz ---
+renderQuiz('g10-body', [
+  { text: 'Под какой буквой в упр. 1 написано слово «honey»?', options: ['a', 'b', 'c', 'd'], ans: 0 },
+  { text: 'Под какой буквой в упр. 1 написано слово «cheese»?', options: ['a', 'b', 'c', 'd'], ans: 2 },
+  { text: 'Как заканчивается фраза сельской мышки в облачке на стр. 63: «I like ...»?', options: ['bread, cheese and honey', 'burgers and chips', 'only meat'], ans: 0, sayAfter: 'I like bread, cheese and honey' },
+  { text: 'Какая пара «цифра — буква» правильная по картинкам на стр. 63?', options: ['1 - a', '2 - d (meat)', '3 - c', '4 - b'], ans: 1 },
+  { text: 'Как переводится название сказки «The Town Mouse & The Country Mouse»?', options: ['Городская мышка и Сельская мышка', 'Кот и мышка', 'Две весёлые мышки'], ans: 0 }
+], 8);
+
+// --- CERTIFICATE & RESET ---
+function updateGoal() {
+  starGoal = parseInt(document.getElementById('starGoalSelect').value, 10);
+  document.getElementById('goalDisplay').textContent = starGoal;
+  updateCert();
+}
+
+function updateCert() {
+  const nameVal = document.getElementById('studentName').value.trim();
+  document.getElementById('certNameDisplay').textContent = nameVal || 'Юный Знаток Английского';
+  document.getElementById('certStars').textContent = totalStars;
+
+  const lockMsg = document.getElementById('certLockMsg');
+  const certBox = document.getElementById('certBox');
+  if (totalStars >= starGoal) {
+    lockMsg.style.background = '#2A9D8F';
+    lockMsg.innerHTML = '🎉 Поздравляем! Порог звёзд достигнут — сертификат открыт! Можно нажать «Распечатать / Сохранить PDF».';
+    certBox.style.opacity = '1';
+  } else {
+    lockMsg.style.background = '#475569';
+    lockMsg.innerHTML = `🔒 Сертификат пока закрыт! Набери ещё <span id="starsLeft">${starGoal - totalStars}</span> ⭐ в играх, чтобы открыть награду!`;
+    certBox.style.opacity = '0.55';
+  }
+}
+
+function resetAll() {
+  totalStars = 0;
+  document.getElementById('starCount').textContent = '0';
+  updateCert();
+  location.reload();
+}
+</script>
+</body>
+</html>
